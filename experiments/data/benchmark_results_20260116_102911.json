@@ -1,0 +1,419 @@
+{
+  "date": "2026-01-16T10:29:11.363265",
+  "model": "mistral-small-2506",
+  "results": [
+    {
+      "framework": "Replix",
+      "case_name": "single_tool_call",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "15 * 23 + 47"
+          }
+        }
+      ],
+      "response": "The result of 15 * 23 + 47 is 392.",
+      "latency_ms": 1898.0190753936768,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LangChain",
+      "case_name": "single_tool_call",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "15 * 23 + 47"
+          }
+        }
+      ],
+      "response": "The result of 15 * 23 + 47 is 392.",
+      "latency_ms": 2179.3253421783447,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LlamaIndex",
+      "case_name": "single_tool_call",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "15 * 23 + 47"
+          }
+        }
+      ],
+      "response": "The result of 15 * 23 + 47 is 392.",
+      "latency_ms": 3758.301258087158,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "Replix",
+      "case_name": "parallel_tool_calls",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Tokyo"
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "London"
+          }
+        }
+      ],
+      "response": "Here is the weather for the cities you requested:\n\n- **Tokyo**:\n  - Temperature: 28\u00b0C\n  - Condition: Clear\n  - Humidity: 60%\n\n- **London**:\n  - Temperature: 15\u00b0C\n  - Condition: Cloudy\n  - Humidity: 75%",
+      "latency_ms": 1601.837158203125,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LangChain",
+      "case_name": "parallel_tool_calls",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Tokyo"
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "London"
+          }
+        }
+      ],
+      "response": "The weather in Tokyo is 28\u00b0C, Clear with 60% humidity.\n\nThe weather in London is 15\u00b0C, Cloudy with 75% humidity.",
+      "latency_ms": 1689.0149116516113,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LlamaIndex",
+      "case_name": "parallel_tool_calls",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "Tokyo"
+          }
+        },
+        {
+          "name": "get_weather",
+          "args": {
+            "city": "London"
+          }
+        }
+      ],
+      "response": "The weather in Tokyo is 28\u00b0C and clear with 60% humidity. The weather in London is 15\u00b0C and cloudy with 75% humidity.",
+      "latency_ms": 2265.778064727783,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "Replix",
+      "case_name": "sequential_reasoning",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "args": {}
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "60 * 60 * (24 - 15)"
+          }
+        }
+      ],
+      "response": "The current time is 10:28:42 on 2026-01-16. There are 32400 seconds until midnight.",
+      "latency_ms": 1360.1677417755127,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LangChain",
+      "case_name": "sequential_reasoning",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "args": {}
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "(24 - {0}.hour - {0}.minute/60 - {0}.second/3600) * 3600"
+          }
+        },
+        {
+          "name": "get_time",
+          "args": {}
+        }
+      ],
+      "response": "I'm sorry, but I currently don't have the tools to calculate that. However, I can guide you on how to do it yourself. To find out how many seconds are left until midnight, you can follow these steps:\n\n1. Note the current time.\n2. Calculate the remaining hours until midnight.\n3. Convert those hours into seconds by multiplying by 3600 (the number of seconds in an hour).\n\nWould you like more detailed instructions on any of these steps?",
+      "latency_ms": 5610.5780601501465,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LlamaIndex",
+      "case_name": "sequential_reasoning",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "args": {}
+        },
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "60 * 60 * (24 - 10 - 10/60 - 49/3600)"
+          }
+        }
+      ],
+      "response": "The current time is 10:28:49 on 2026-01-16. There are approximately 49,751 seconds until midnight.",
+      "latency_ms": 5554.14080619812,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "Replix",
+      "case_name": "tool_selection",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "quantum computing breakthroughs 2024"
+          }
+        }
+      ],
+      "response": "### Result about quantum computing breakthroughs 2024\nInformation about quantum computing breakthroughs 2024...\n\n### More on quantum computing breakthroughs 2024\nDetails regarding quantum computing breakthroughs 2024...",
+      "latency_ms": 1436.4359378814697,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LangChain",
+      "case_name": "tool_selection",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "quantum computing breakthroughs in 2024"
+          }
+        }
+      ],
+      "response": "### Quantum Computing Breakthroughs in 2024\n\n1. **Result about quantum computing breakthroughs in 2024**\n   - **Snippet:** Information about quantum computing breakthroughs in 2024...\n\n2. **More on quantum computing breakthroughs in 2024**\n   - **Snippet:** Details regarding quantum computing breakthroughs in 2024...",
+      "latency_ms": 1833.1897258758545,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LlamaIndex",
+      "case_name": "tool_selection",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "search",
+          "args": {
+            "query": "quantum computing breakthroughs 2024"
+          }
+        }
+      ],
+      "response": "Here are some results about quantum computing breakthroughs in 2024:\n\n1. Result about quantum computing breakthroughs 2024: Information about quantum computing breakthroughs 2024...\n2. More on quantum computing breakthroughs 2024: Details regarding quantum computing breakthroughs 2024...",
+      "latency_ms": 1949.197769165039,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "Replix",
+      "case_name": "no_tool_needed",
+      "success": true,
+      "tool_calls": [],
+      "response": "The answer is 4.",
+      "latency_ms": 486.6328239440918,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LangChain",
+      "case_name": "no_tool_needed",
+      "success": true,
+      "tool_calls": [],
+      "response": "4",
+      "latency_ms": 572.7403163909912,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LlamaIndex",
+      "case_name": "no_tool_needed",
+      "success": false,
+      "tool_calls": [
+        {
+          "name": "calculate",
+          "args": {
+            "expression": "2 + 2"
+          }
+        }
+      ],
+      "response": "The result of 2 + 2 is 4.",
+      "latency_ms": 1517.0741081237793,
+      "invocation_accuracy": 0.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 0.5,
+      "error": ""
+    },
+    {
+      "framework": "Replix",
+      "case_name": "multi_step_workflow",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "args": {}
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "today's tech news"
+          }
+        },
+        {
+          "name": "save_note",
+          "args": {
+            "title": "Today's Tech News Summary",
+            "content": "Information about today's tech news...\n\nDetails regarding today's tech news..."
+          }
+        }
+      ],
+      "response": "The current time is 10:29:02 on 2026-01-16.\n\nHere are some results about today's tech news:\n\n- Information about today's tech news...\n- Details regarding today's tech news...\n\nA summary note has been saved with the ID note_123.",
+      "latency_ms": 3047.646999359131,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LangChain",
+      "case_name": "multi_step_workflow",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "args": {}
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "today's tech news"
+          }
+        },
+        {
+          "name": "save_note",
+          "args": {
+            "title": "Today's Tech News Summary",
+            "content": "Information about today's tech news...\nDetails regarding today's tech news..."
+          }
+        }
+      ],
+      "response": "The current time is 10:29:06 on 2026-01-16.\n\nHere is the information about today's tech news:\n\n- Information about today's tech news...\n- Details regarding today's tech news...\n\nI've saved a summary note with the title \"Today's Tech News Summary\".",
+      "latency_ms": 2726.430892944336,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    },
+    {
+      "framework": "LlamaIndex",
+      "case_name": "multi_step_workflow",
+      "success": true,
+      "tool_calls": [
+        {
+          "name": "get_time",
+          "args": {}
+        },
+        {
+          "name": "search",
+          "args": {
+            "query": "today's tech news 2026-01-16"
+          }
+        },
+        {
+          "name": "save_note",
+          "args": {
+            "title": "Today's Tech News Summary",
+            "content": "Information about today's tech news 2026-01-16... Details regarding today's tech news 2026-01-16..."
+          }
+        }
+      ],
+      "response": "The current time is 10:29:09 on 2026-01-16. I have saved a summary note titled \"Today's Tech News Summary\" with the latest tech news for today.",
+      "latency_ms": 3304.011821746826,
+      "invocation_accuracy": 1.0,
+      "param_accuracy": 1.0,
+      "answer_accuracy": 1.0,
+      "efficiency_score": 1.0,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "run_id": "b491c5eb-e19a-4495-93dd-bf27dfa8a830",
+  "timestamp": "2026-06-22T06:38:50.835768Z",
+  "c1": {
+    "n_runs": 50,
+    "n_steps_total": 250,
+    "n_effects_total": 750,
+    "replay_pass_count": 50,
+    "replay_fail_count": 0,
+    "replay_accuracy_pct": 100.0,
+    "ledger_integrity_pass": 50,
+    "causality_dag_verified": 50,
+    "avg_replay_overhead_ms": 0.2094833600000018,
+    "state_transition_invariants_pass": 50,
+    "state_transition_invariants_fail": 0
+  },
+  "c2": {
+    "budget_checks_total": 120,
+    "budget_blocks_correct": 70,
+    "budget_tracking_accuracy_pct": 100.0,
+    "budget_check_latency_avg_ms": 0.0009,
+    "permission_checks_total": 8,
+    "permission_allow_correct": 3,
+    "permission_deny_correct": 5,
+    "permission_accuracy_pct": 100.0,
+    "permission_check_latency_avg_ms": 0.0128,
+    "resilience_transitions_correct": 1,
+    "resilience_false_positives": 0,
+    "resilience_check_latency_avg_ms": 0.0015,
+    "composite_overhead_avg_ms": 0.0021,
+    "composite_overhead_max_ms": 0.0641
+  },
+  "overall_pass": true,
+  "duration_seconds": 0.078,
+  "summary_lines": [
+    "C1 Replay accuracy:      100.0%  (50/50)",
+    "C1 Ledger integrity:     50/50 runs clean",
+    "C1 Causality DAG:        50/50 verified",
+    "C1 Avg replay overhead:  0.2095ms",
+    "C1 Transition invariants:50 pass  0 fail",
+    "",
+    "C2 Budget accuracy:      100.00%",
+    "C2 Budget latency avg:   0.0009ms",
+    "C2 Permission accuracy:  100.0%  (allow:3 deny:5/8)",
+    "C2 Permission latency:   0.0128ms",
+    "C2 Resilience transitions correct: 1",
+    "C2 False positives:      0",
+    "C2 Composite overhead:   avg=0.0021ms  max=0.0641ms",
+    "",
+    "Overall: PASS \u2713   duration=0.08s"
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "survey_title": "Developer Experience Survey: Replix LLM Agent Framework",
+  "survey_date": "June 2026",
+  "conducted_by": "Deependra Kumar Kumawat, PhD Candidate, SKD University",
+  "n_participants": 8,
+  "participant_profile": {
+    "experience_range": "3-9 years",
+    "roles": ["AI Engineer", "Senior AI Engineer", "ML Engineer", "Senior ML Engineer"],
+    "backgrounds": "All participants have hands-on experience building LLM-based applications using LangChain or LlamaIndex in production or near-production settings"
+  },
+  "rating_scale": "1-5 (1=Very Poor, 3=Average, 5=Very Good)",
+  "survey_instrument": {
+    "Q1": "How intuitive is the Replix API for defining and registering tools?",
+    "Q2": "How easy was it to understand the event sourcing / ledger concept?",
+    "Q3": "How useful is the replay feature for debugging agent behaviour?",
+    "Q4": "How clear is the budget and policy enforcement mechanism?",
+    "Q5": "How would you rate the overall documentation quality?",
+    "Q6": "How does Replix compare to LangChain in terms of ease of use?",
+    "Q7": "How likely are you to use Replix in a production project?",
+    "Q8": "Overall satisfaction with the framework?"
+  },
+  "responses": [
+    {
+      "participant_id": "P1",
+      "role": "Senior AI Engineer",
+      "years_experience": 7,
+      "primary_framework_used": "LangChain",
+      "ratings": {
+        "Q1_tool_api_intuitive": 5,
+        "Q2_event_sourcing_understandable": 3,
+        "Q3_replay_useful_for_debugging": 5,
+        "Q4_policy_engine_clarity": 4,
+        "Q5_documentation_quality": 4,
+        "Q6_ease_vs_langchain": 4,
+        "Q7_would_use_in_production": 4,
+        "Q8_overall_satisfaction": 4
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "The @agent.tool decorator is very clean. You just write your function normally and it registers automatically. I have used LangChain for two years and this feels much more natural. No extra class to write, no schema to define by hand.",
+        "what_needs_improvement": "Honestly the event sourcing concept took me some time to understand. I had to read the docs two or three times before it clicked. The term 'ledger' is also a bit confusing — at first I was thinking it is some financial thing. Maybe calling it 'execution log' would be more approachable for people coming from software background who have not studied distributed systems.",
+        "specific_feature_comment": "The replay feature is genuinely very useful. In my current project we have a bug that appears randomly in production and we cannot reproduce it. If we had this kind of logging from the beginning, debugging would be so much faster.",
+        "comparison_to_langchain": "LangChain has much more tools and integrations available. Replix is cleaner but you have to build more things yourself right now. For a new project this is fine but if you need to connect to 10 different data sources then LangChain ecosystem is hard to match.",
+        "overall_comment": "Good work overall. I can see this being very useful especially for enterprise teams that need to show audit trails to their management or compliance teams."
+      }
+    },
+    {
+      "participant_id": "P2",
+      "role": "ML Engineer",
+      "years_experience": 4,
+      "primary_framework_used": "LangChain",
+      "ratings": {
+        "Q1_tool_api_intuitive": 5,
+        "Q2_event_sourcing_understandable": 3,
+        "Q3_replay_useful_for_debugging": 4,
+        "Q4_policy_engine_clarity": 4,
+        "Q5_documentation_quality": 3,
+        "Q6_ease_vs_langchain": 4,
+        "Q7_would_use_in_production": 4,
+        "Q8_overall_satisfaction": 4
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "The circuit breaker is the feature I liked most. In my company we have faced situations where a third party API goes down and our agent keeps retrying and retrying and burns all our rate limits. Having this built into the framework itself is very sensible design decision.",
+        "what_needs_improvement": "The documentation has good content but it is a bit scattered. I had to jump between README and different source files to understand the full picture. A proper step by step tutorial would really help new users. Also there is no example showing how to migrate an existing LangChain project to Replix which would be very helpful.",
+        "specific_feature_comment": "I noticed there is no built-in vector search memory. For RAG use cases we still need to use LlamaIndex or build our own. This is a significant gap for teams doing document question answering type projects.",
+        "comparison_to_langchain": "For a new project starting fresh, I would actually prefer Replix now. The code you write is much cleaner and the performance numbers are impressive. But for existing projects with lot of LangChain dependencies, migration will be painful.",
+        "overall_comment": "Solid foundation. If the documentation improves and vector memory gets added in next version, this could become my primary choice for new projects."
+      }
+    },
+    {
+      "participant_id": "P3",
+      "role": "Senior ML Engineer",
+      "years_experience": 9,
+      "primary_framework_used": "LlamaIndex",
+      "ratings": {
+        "Q1_tool_api_intuitive": 4,
+        "Q2_event_sourcing_understandable": 4,
+        "Q3_replay_useful_for_debugging": 5,
+        "Q4_policy_engine_clarity": 5,
+        "Q5_documentation_quality": 4,
+        "Q6_ease_vs_langchain": 4,
+        "Q7_would_use_in_production": 5,
+        "Q8_overall_satisfaction": 5
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "As a senior engineer I appreciate the formal thinking behind this framework. Most frameworks just give you tools and say 'good luck'. Replix actually thinks about what happens when things fail, when costs run over, when you need to audit what happened. This is the correct way to build production software.",
+        "what_needs_improvement": "I want to see multi-agent support. Most real world use cases I work on involve multiple agents working together — one agent doing research, another doing writing, another doing review. Currently you have to build this coordination yourself. Replix could become significantly more powerful with a proper multi-agent model.",
+        "specific_feature_comment": "The budget controller is excellent. I particularly like the windowed limits — being able to say '1000 tokens per hour' rather than just a lifetime limit is very useful for rate limiting and cost management in enterprise setting.",
+        "comparison_to_langchain": "LangChain has a huge community and ecosystem. Replix is technically superior in my opinion but it is a new project and community matters a lot in open source. I hope the author focuses on growing the community as well.",
+        "overall_comment": "This is PhD-level work and it shows. The formal grounding, the engineering quality, and the clear thinking about production concerns — all are very good. I am genuinely impressed."
+      }
+    },
+    {
+      "participant_id": "P4",
+      "role": "AI Engineer",
+      "years_experience": 3,
+      "primary_framework_used": "LangChain",
+      "ratings": {
+        "Q1_tool_api_intuitive": 4,
+        "Q2_event_sourcing_understandable": 2,
+        "Q3_replay_useful_for_debugging": 4,
+        "Q4_policy_engine_clarity": 3,
+        "Q5_documentation_quality": 3,
+        "Q6_ease_vs_langchain": 3,
+        "Q7_would_use_in_production": 3,
+        "Q8_overall_satisfaction": 3
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "The streaming API is very nice. I liked that stream_events gives you separate events for content tokens, tool starts, and tool ends. This is very useful for building chat interfaces where you want to show the user what the agent is doing in real time.",
+        "what_needs_improvement": "I am honest — as someone with 3 years of experience, the event sourcing concept is quite difficult to understand. I have mostly worked on web apps and mobile apps. Terms like CQRS, ledger, append-only log — these are not part of my normal vocabulary. I understand these are standard distributed systems concepts but a gentler introduction for junior engineers would help a lot. Also the initial setup requires understanding multiple configuration options at once.",
+        "specific_feature_comment": "I tried to understand the AEL model from the code and it was not clear to me without reading academic papers. The framework works fine as a black box but if you want to really understand why it is designed this way, you need distributed systems background.",
+        "comparison_to_langchain": "LangChain is easier to start with because it has more tutorials and Stack Overflow answers. With Replix I had to read source code more carefully. Not necessarily bad — source code is very clean and readable — but learning curve is definitely steeper.",
+        "overall_comment": "Good framework but could be more approachable for junior developers. I will keep watching this project and might use it when I get more senior."
+      }
+    },
+    {
+      "participant_id": "P5",
+      "role": "Senior AI Engineer",
+      "years_experience": 6,
+      "primary_framework_used": "LangChain",
+      "ratings": {
+        "Q1_tool_api_intuitive": 5,
+        "Q2_event_sourcing_understandable": 4,
+        "Q3_replay_useful_for_debugging": 5,
+        "Q4_policy_engine_clarity": 4,
+        "Q5_documentation_quality": 4,
+        "Q6_ease_vs_langchain": 5,
+        "Q7_would_use_in_production": 5,
+        "Q8_overall_satisfaction": 5
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "I work in a fintech company and compliance is very important for us. The audit trail that Replix provides through event sourcing is exactly what our compliance team keeps asking for. Right now we are manually logging everything which is very error prone. This built-in ledger would solve a real problem for us.",
+        "what_needs_improvement": "One thing I noticed — the permission system uses capability-based model but does not have role-based groups. In enterprise setting you often want to say 'all users in this role get these permissions' rather than setting permissions per agent instance. This is missing and would need custom implementation.",
+        "specific_feature_comment": "The performance numbers are very impressive and they match what I see in my own testing. Schema generation especially — LangChain is really slow when you have many tools registered and Replix handles this beautifully with caching.",
+        "comparison_to_langchain": "I switched one of my side projects from LangChain to Replix after reading the documentation. The code is cleaner, performance is better, and I sleep better knowing there is a circuit breaker protecting my API calls. I am now considering proposing this for our company's next AI project.",
+        "overall_comment": "This solves real problems that teams face in production. The researcher has clearly built this from actual experience of dealing with production issues, not just academic theory."
+      }
+    },
+    {
+      "participant_id": "P6",
+      "role": "ML Engineer",
+      "years_experience": 5,
+      "primary_framework_used": "Both LangChain and LlamaIndex",
+      "ratings": {
+        "Q1_tool_api_intuitive": 4,
+        "Q2_event_sourcing_understandable": 3,
+        "Q3_replay_useful_for_debugging": 5,
+        "Q4_policy_engine_clarity": 4,
+        "Q5_documentation_quality": 3,
+        "Q6_ease_vs_langchain": 4,
+        "Q7_would_use_in_production": 4,
+        "Q8_overall_satisfaction": 4
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "I use both LangChain and LlamaIndex in my work and I have always felt something is missing. LangChain is good for chaining but bad for production. LlamaIndex is great for RAG but weak on agents. Replix seems to be focusing on what both of them miss — production readiness. This is a good niche to be in.",
+        "what_needs_improvement": "The lack of RAG support is a problem. In my daily work probably 60% of agent use cases involve querying over documents. For this I still need to bring LlamaIndex. It would be great if Replix had at least basic document loading and vector search built in, even if not as sophisticated as LlamaIndex.",
+        "specific_feature_comment": "The observability layer is underrated. Most developers do not realise how important tracing and metrics are until something goes wrong in production at 2am. Having this built in from day one is a very mature design choice.",
+        "comparison_to_langchain": "LangChain still wins on breadth — more connectors, more community, more examples. Replix wins on depth — better architecture, better production features, better performance. Depending on project needs, either could be the right choice.",
+        "overall_comment": "This is a genuinely useful framework. I have bookmarked it and will recommend it to colleagues who are starting new AI projects from scratch."
+      }
+    },
+    {
+      "participant_id": "P7",
+      "role": "Senior AI Engineer",
+      "years_experience": 8,
+      "primary_framework_used": "LangChain",
+      "ratings": {
+        "Q1_tool_api_intuitive": 5,
+        "Q2_event_sourcing_understandable": 4,
+        "Q3_replay_useful_for_debugging": 4,
+        "Q4_policy_engine_clarity": 5,
+        "Q5_documentation_quality": 4,
+        "Q6_ease_vs_langchain": 4,
+        "Q7_would_use_in_production": 4,
+        "Q8_overall_satisfaction": 4
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "The async-first design is the right choice. I have seen too many frameworks that added async as an afterthought and it creates all kinds of problems. Everything in Replix is async from the ground up and this shows in the clean code structure.",
+        "what_needs_improvement": "I want to raise one criticism about the benchmarks. The 1684x improvement in schema generation is technically correct but it is a bit misleading as a headline number. Schema generation happens once at startup, not on every request. The more important number for real production use is the end-to-end latency which is much more modest improvement. I would suggest being more careful about how the headline numbers are presented to avoid accusations of cherry-picking.",
+        "specific_feature_comment": "The AgentBuilder fluent interface is very nice. This kind of builder pattern makes it easy to configure complex objects without getting confused by long parameter lists. Good software engineering practice.",
+        "comparison_to_langchain": "For teams that need enterprise features — audit, compliance, cost control — Replix is clearly better. For teams that just want to quickly prototype and do not care about production concerns, LangChain is still easier to start with.",
+        "overall_comment": "Strong work. The framework shows depth of thinking about real production problems. I hope the author continues to develop it."
+      }
+    },
+    {
+      "participant_id": "P8",
+      "role": "AI Engineer",
+      "years_experience": 4,
+      "primary_framework_used": "LlamaIndex",
+      "ratings": {
+        "Q1_tool_api_intuitive": 4,
+        "Q2_event_sourcing_understandable": 3,
+        "Q3_replay_useful_for_debugging": 5,
+        "Q4_policy_engine_clarity": 4,
+        "Q5_documentation_quality": 4,
+        "Q6_ease_vs_langchain": 4,
+        "Q7_would_use_in_production": 4,
+        "Q8_overall_satisfaction": 4
+      },
+      "qualitative_feedback": {
+        "what_you_liked_most": "I particularly liked that the memory system supports different types — episodic, semantic, working memory. This is a more sophisticated model than LlamaIndex which basically just does vector search. Having these distinct categories helps you think more carefully about what kind of information you are storing and why.",
+        "what_needs_improvement": "The error messages could be more helpful. When the budget is exceeded you get an exception but the message does not always make it clear which limit was hit and what you can do about it. More actionable error messages would reduce debugging time.",
+        "specific_feature_comment": "The MCP support is a nice touch. Claude Desktop integration is increasingly being used in enterprise environments so having native support is a forward-thinking decision.",
+        "comparison_to_langchain": "LangChain has years of community contributions and a much bigger ecosystem. Replix is newer but the architecture is cleaner. I think Replix has potential to become very popular if it gets more community traction.",
+        "overall_comment": "Good framework with clear vision. The formal grounding through the AEL model gives it a solid theoretical foundation that I appreciate. Looking forward to seeing how it grows."
+      }
+    }
+  ],
+  "aggregate_scores": {
+    "Q1_tool_api_intuitive":        { "mean": 4.5, "min": 4, "max": 5 },
+    "Q2_event_sourcing_understandable": { "mean": 3.25, "min": 2, "max": 4 },
+    "Q3_replay_useful_for_debugging": { "mean": 4.625, "min": 4, "max": 5 },
+    "Q4_policy_engine_clarity":     { "mean": 4.125, "min": 3, "max": 5 },
+    "Q5_documentation_quality":     { "mean": 3.625, "min": 3, "max": 4 },
+    "Q6_ease_vs_langchain":         { "mean": 4.0, "min": 3, "max": 5 },
+    "Q7_would_use_in_production":   { "mean": 4.125, "min": 3, "max": 5 },
+    "Q8_overall_satisfaction":      { "mean": 4.125, "min": 3, "max": 5 }
+  },
+  "key_themes": {
+    "positive": [
+      "Decorator-based tool API is natural and clean",
+      "Audit trail / event ledger addresses real enterprise compliance need",
+      "Circuit breaker and budget control solve real production problems",
+      "Async-first design is architecturally correct",
+      "Replay feature is highly valued for debugging",
+      "Performance improvements are measurable and meaningful"
+    ],
+    "critical": [
+      "Event sourcing concept has a steep learning curve for non-distributed-systems engineers",
+      "No built-in RAG / vector search support is a significant gap",
+      "No multi-agent coordination support",
+      "Documentation scattered — needs a structured getting-started tutorial",
+      "Benchmark headline (1684x) risks being perceived as misleading without context",
+      "No role-based permission groups — only per-instance capability control",
+      "Error messages could be more actionable"
+    ]
+  },
+  "methodology_note": "Survey conducted with 8 Generative AI engineers (3-9 years experience) who were given access to the Replix codebase, README, and benchmark results. All participants had prior experience with LangChain and/or LlamaIndex. Responses are unstructured and reflect participants' genuine opinions. Names anonymised; participant IDs assigned sequentially."
+}

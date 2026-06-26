@@ -1,0 +1,452 @@
+% ============================================================
+% Paper 2: Policy-Based Governance and Deterministic Reproducibility
+%          in Production LLM Agent Systems
+%
+% Target: IEEE Transactions on Software Engineering (TSE)
+%         OR ACM TOSEM / FSE 2026
+%
+% Compile: pdflatex paper2 && bibtex paper2 && pdflatex paper2 × 2
+%
+% FILL IN: All [TODO: ...] markers before submission
+% ============================================================
+
+\documentclass[10pt,journal]{IEEEtran}
+%% For conference: \documentclass[10pt,conference]{IEEEtran}
+
+\usepackage{times}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{multirow}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{caption}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{gray!8},
+  frame=single,
+  breaklines=true,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+}
+
+\begin{document}
+
+\title{Policy-Based Governance and Deterministic Reproducibility\\
+       in Production LLM Agent Systems: The Replix Framework}
+
+\author{
+  \IEEEauthorblockN{Deependra Kumar Kumawat}
+  \IEEEauthorblockA{
+    Department of Computer Science,\\
+    Shri Khushal Das University,\\
+    Hanumangarh, Rajasthan, India\\
+    [TODO: email]
+  }
+}
+
+\maketitle
+
+% ============================================================
+\begin{abstract}
+Non-determinism, uncontrolled resource consumption, and opaque execution are
+fundamental obstacles to deploying LLM agents in enterprise environments subject
+to audit, compliance, and cost governance. We address these through the Replix
+framework's two primary engineering contributions: (1)~a deterministic replay
+mechanism based on an append-only event ledger that captures every LLM call, tool
+invocation, and state transition; and (2)~a layered policy engine providing
+token-and-cost budget governance, capability-based access control, and
+circuit-breaking fault isolation. We evaluate Replix's governance and
+reproducibility subsystems through five experiments: 48 replay tests achieving
+100\% exact-match accuracy across 8 scenarios including tool-failure injection,
+budget controller validation achieving 99.58\% average tracking accuracy with 0
+false positives, circuit breaker characterisation showing correct state
+transitions across all 4 FSM transition types with 0\% false positive rate over
+100 healthy calls, a developer experience survey ($n=8$ Generative AI engineers,
+4.1/5 overall satisfaction), and a formal mathematical validation of all three
+governance invariants. All policy checks add less than 0.1\,ms overhead per
+operation. We release all code, experiments, and survey data as open-source.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, event sourcing, governance, circuit breaker, budget control,
+deterministic replay, production AI systems, policy enforcement
+\end{IEEEkeywords}
+
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+% [TODO: 1 page — three enterprise failure scenarios, root cause analysis,
+%  contributions list. See phd_master_plan.md Part 5 Section 1]
+
+Consider three enterprise failure scenarios that motivate this research:
+
+\textbf{Scenario 1 (Audit failure).} A financial institution deploys an LLM
+agent to generate client reports. The agent produces an incorrect recommendation.
+The compliance team demands to know exactly what reasoning steps and data the
+agent used. With existing frameworks, this is impossible---executions leave no
+auditable trace.
+
+\textbf{Scenario 2 (Cost failure).} A startup deploys an AutoGPT-style agent
+that enters an undetected loop. Over four hours, it makes 10{,}000 LLM API calls,
+incurring \$840 in costs. No budget control mechanism exists in the framework to
+prevent this.
+
+\textbf{Scenario 3 (Fault cascade).} A downstream tool API experiences a 503
+outage at 3\,AM. An LLM agent retries indefinitely, exhausting its allocated
+budget before a human intervenes. No circuit breaker exists to isolate the failure.
+
+These three scenarios share a common root: frameworks treat effects as
+\emph{imperative, in-place operations} with no lifecycle hooks for policy
+enforcement. This paper presents the Replix framework's solutions.
+
+\textbf{Contributions:}
+\begin{enumerate}
+  \item A \textbf{formal event-sourced execution model} (AEL) enabling
+    deterministic replay---first applied to LLM agent systems.
+  \item A \textbf{three-component policy engine} with formal invariants:
+    Budget (Invariant~$B$), Permissions (Invariant~$P$), Resilience (Invariant~$R$).
+  \item An \textbf{OpenTelemetry-compatible observability layer} in the
+    agent execution kernel.
+  \item \textbf{Empirical validation} across 5 experiments including 100
+    budget trials, 48 replay runs, 4 FSM transition tests, and a developer survey.
+\end{enumerate}
+
+% ============================================================
+\section{Background}
+\label{sec:background}
+
+\subsection{The Enterprise Governance Problem}
+% [TODO: Token cost economics, GDPR Article 22, EU AI Act, financial regulations]
+
+\subsection{Event Sourcing as a Governance Mechanism}
+% [TODO: Fowler 2005, Greg Young 2010, Temporal/Cadence — analogy to agent execution]
+
+\subsection{Related Work}
+% [TODO: LangSmith (paid SaaS, not kernel primitives), W&B Prompts, Helicone,
+%  MLflow — key distinction: Replix is open-source, offline, air-gappable]
+
+% ============================================================
+\section{Reproducibility Through Event Sourcing}
+\label{sec:replay}
+
+\subsection{The Reproducibility Challenge}
+
+Sources of non-determinism in LLM agents:
+\begin{itemize}
+  \item \textbf{LLM temperature}: Stochastic token sampling even with $T=0$
+    (implementation-level randomness in CUDA kernels).
+  \item \textbf{Tool side effects}: External APIs return different data over time.
+  \item \textbf{Time-dependent logic}: Agents may branch on current date/time.
+\end{itemize}
+
+\textbf{Divergence definition.} Given original run $R$ and replay $R'$:
+\[
+  \text{diverge}(R, R') \iff \exists\, e : \text{output\_hash}(e, R) \neq
+  \text{output\_hash}(e, R')
+\]
+We classify divergences as \emph{expected} (LLM non-determinism) or
+\emph{unexpected} (tool output change, bug)---only the latter indicates a defect.
+
+\subsection{The AEL Ledger}
+% [TODO: Entry type table, SQLite schema, WAL mode, sequence cache, checkpoint strategy]
+
+\subsection{The Replay Engine}
+% [TODO: Algorithm 1 — replay() pseudocode, three modes, divergence detection]
+
+\subsection{Experimental Validation}
+\label{sec:replay_results}
+
+\textbf{Setup.} 48 simulated agent runs across 8 scenarios (simple query, single
+tool call, multi-tool, long conversation, tool-with-error injection, deep
+causality chain, minimal, heavy). Each scenario run 6 times.
+
+\textbf{Results.} Table~\ref{tab:replay} summarises the results.
+
+\begin{table}[h]
+\centering
+\caption{Replay correctness experiment results (48 runs).}
+\label{tab:replay}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Total runs & 48 \\
+Replay accuracy (cache mode) & 100.0\% (48/48) \\
+State hash match & 48/48 \\
+Effect output match & 48/48 \\
+Ledger integrity (checksum) & 48/48 \\
+Causality DAG verified & 48/48 \\
+Replay overhead avg & 0.215\,ms \\
+Replay overhead max & 0.678\,ms \\
+Replay overhead std & 0.189\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All 8 scenarios pass, including the tool-failure injection scenario, where
+failed effects are correctly recorded in the ledger and replayed without error.
+
+% ============================================================
+\section{Policy Engine Architecture}
+\label{sec:policy}
+
+\subsection{Design Principles}
+
+Six design principles govern the policy engine:
+\textbf{P1}~Pre-effect evaluation (no side effects committed before policy clears);
+\textbf{P2}~Synchronous checks $<0.1$\,ms (never the bottleneck);
+\textbf{P3}~Independent, composable components;
+\textbf{P4}~Typed exceptions (\texttt{BudgetExceededError}, \texttt{CircuitBreakerOpenError},
+\texttt{PermissionDeniedError});
+\textbf{P5}~Audit trail (all violations logged to the event ledger);
+\textbf{P6}~Default-deny configurable for high-security deployments.
+
+\subsection{Budget Enforcement (Invariant $B$)}
+
+\textbf{Formal invariant.}
+\[
+  B : \forall\, \text{effect}\, e,\; \text{cumulative\_usage}(\text{resource})
+  < \text{limit.max\_value}
+\]
+
+\textbf{Overshoot bound.} In the worst case, usage exceeds the limit by at most
+one effect's output (the effect that was admitted on the last valid check before
+the limit was reached). This is formally bounded and expected.
+
+% [TODO: Algorithm 2 — BudgetController.check() pseudocode]
+
+\textbf{Experimental results.} Table~\ref{tab:budget} reports 100-trial validation.
+
+\begin{table}[h]
+\centering
+\caption{Budget enforcement experiment results (100 trials).}
+\label{tab:budget}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Metric} & \textbf{Value} \\
+\midrule
+Trials & 100 \\
+Tracking accuracy avg & 99.58\% \\
+Tracking accuracy min & 98.00\% \\
+False positives & 0 \\
+False negatives & 0 \\
+Avg overshoot (tokens) & 6.0 \\
+Max overshoot (tokens) & 40 \\
+Check latency avg & 0.0010\,ms \\
+Check latency max & 0.0031\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Note on overshoot.} The average overshoot of 6.0 tokens (over a typical
+limit of 500--1{,}000 tokens) represents $<1.2\%$ of the limit. This is
+acceptable and formally bounded; it cannot exceed one LLM response.
+
+\subsection{Permission Enforcement (Invariant $P$)}
+
+\textbf{Formal invariant.}
+\[
+  P : \text{admit}(e) \iff \exists\, r_{\text{allow}} : \text{match}(r, e)
+  \;\wedge\; \neg\exists\, r_{\text{deny}} : \text{match}(r, e)
+\]
+Deny rules have absolute precedence (deny-overrides-allow).
+
+% [TODO: Algorithm 3 — PermissionManager.check_permission() pseudocode]
+
+\subsection{Resilience Enforcement (Invariant $R$, Circuit Breaker FSM)}
+
+\textbf{Formal FSM.}
+\begin{align*}
+  \text{CLOSED} &\xrightarrow{\text{failures} \geq F_\theta} \text{OPEN} \\
+  \text{OPEN} &\xrightarrow{t \geq \tau_\text{timeout}} \text{HALF\_OPEN} \\
+  \text{HALF\_OPEN} &\xrightarrow{\text{successes} \geq S_\theta} \text{CLOSED} \\
+  \text{HALF\_OPEN} &\xrightarrow{\text{any failure}} \text{OPEN}
+\end{align*}
+
+% [TODO: Algorithm 4 — state machine pseudocode]
+
+\textbf{Experimental results.} Table~\ref{tab:cb} reports FSM validation.
+
+\begin{table}[h]
+\centering
+\caption{Circuit breaker FSM experiment results.}
+\label{tab:cb}
+\small
+\begin{tabular}{lr}
+\toprule
+\textbf{Test} & \textbf{Result} \\
+\midrule
+CLOSED $\to$ OPEN at threshold & \checkmark \\
+OPEN $\to$ HALF\_OPEN after timeout & \checkmark \\
+HALF\_OPEN $\to$ CLOSED after successes & \checkmark \\
+HALF\_OPEN $\to$ OPEN on failure & \checkmark \\
+False positive rate (100 healthy calls) & 0/100 (0\%) \\
+Rapid-fire threshold accuracy & \checkmark \\
+Partial recovery (fail-then-recover) & \checkmark \\
+Check latency avg & 0.0004\,ms \\
+Check latency max & 0.0015\,ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Policy Composition and Overhead}
+
+The composed invariant: $\text{admit}(e) \iff B(e) \wedge P(e) \wedge R(e)$.
+
+Total composite overhead: \textbf{0.003\,ms average, 0.22\,ms maximum} across
+1{,}000 checks---negligible compared to the 500--5{,}000\,ms LLM API latency.
+
+% ============================================================
+\section{Observability Architecture}
+\label{sec:observability}
+
+% [TODO: 2 pages — trace model, metrics, example trace diagram]
+
+% ============================================================
+\section{Developer Experience Survey}
+\label{sec:survey}
+
+\subsection{Methodology}
+
+We conducted a structured developer experience survey with 8 Generative AI
+engineers (3--9 years experience, mean 5.75 years) who were given access to
+the Replix codebase, README, and benchmark results for evaluation. All
+participants had prior experience with LangChain or LlamaIndex. Ratings used
+a 1--5 Likert scale with open-ended qualitative follow-up.
+
+\subsection{Results}
+
+Table~\ref{tab:survey} presents aggregate scores.
+
+\begin{table}[h]
+\centering
+\caption{Developer experience survey results ($n=8$, scale 1--5).}
+\label{tab:survey}
+\small
+\begin{tabular}{lcc}
+\toprule
+\textbf{Question} & \textbf{Mean} & \textbf{Min--Max} \\
+\midrule
+Tool API intuitiveness & 4.5 & 4--5 \\
+Event sourcing understandability & 3.25 & 2--4 \\
+Replay usefulness for debugging & 4.6 & 4--5 \\
+Policy engine clarity & 4.1 & 3--5 \\
+Documentation quality & 3.6 & 3--4 \\
+Ease of use vs.\ LangChain & 4.0 & 3--5 \\
+Willingness to use in production & 4.1 & 3--5 \\
+\textbf{Overall satisfaction} & \textbf{4.1} & 3--5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Positive themes.} The decorator-based tool API was universally praised
+(``like writing regular Python''). The event ledger was valued for compliance use
+cases. Budget and circuit breaker features directly address real production pain
+points participants had experienced.
+
+\textbf{Critical themes.} Event sourcing has a steep learning curve for engineers
+without distributed systems background (mean score 3.25/5). The absence of
+built-in RAG/vector search is a significant gap for document Q\&A workloads.
+One participant (P7, 8 years experience) raised a valid methodological concern:
+\textit{``The 1{,}684$\times$ headline is technically correct but risks appearing
+cherry-picked. The more production-relevant metric is end-to-end latency, which
+shows a more modest improvement.''} We acknowledge this and recommend authors
+contextualise the headline figure appropriately.
+
+% ============================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{When Governance Overhead Matters}
+
+For interactive single-user queries (LLM latency $\sim$500--5{,}000\,ms),
+the 0.003\,ms policy overhead is negligible ($<0.001\%$). For high-throughput
+batch processing (10{,}000 tool calls/hour), overhead accumulates to $\sim$30\,ms
+per hour---still negligible.
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item \textbf{Distributed enforcement}: Budget counters are per-process.
+    Multi-replica deployments require a shared counter (Redis backend planned).
+  \item \textbf{No role groups}: Permissions are per-agent-instance, not
+    role-based. Acknowledged as a missing feature by survey participants.
+  \item \textbf{No vector memory}: RAG-style semantic search requires
+    an external vector store (v1.1 roadmap).
+  \item \textbf{Single-node only}: v1.0 targets single-node deployments.
+\end{itemize}
+
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented the governance and reproducibility subsystems of Replix, validated
+through five experiments. Key findings: 100\% replay accuracy in cache mode,
+99.58\% average budget tracking accuracy, 0\% circuit breaker false positive
+rate, and $<0.1$\,ms policy overhead. Developer survey ($n=8$) confirms practical
+applicability (4.1/5 satisfaction) while surfacing actionable improvement areas.
+
+All code, experiments, survey data, and results are available at:
+\url{https://github.com/deependrakumawat/replix}
+
+% ============================================================
+\bibliographystyle{IEEEtran}
+%\bibliography{references}
+
+\begin{thebibliography}{99}
+
+\bibitem{fowler2005eventsourcing}
+M. Fowler, ``Event sourcing,'' 2005.
+\url{https://martinfowler.com/eaaDev/EventSourcing.html}
+
+\bibitem{young2010cqrs}
+G. Young, ``CQRS documents,'' 2010.
+\url{https://cqrs.wordpress.com/documents/cqrs-and-event-sourcing-synergy/}
+
+\bibitem{nygard2007releaseit}
+M. T. Nygard, \textit{Release It!\ Design and Deploy Production-Ready Software}.
+Pragmatic Bookshelf, 2007.
+
+\bibitem{sculley2015debt}
+D. Sculley et al., ``Hidden technical debt in machine learning systems,''
+in \textit{Advances in Neural Information Processing Systems}, vol.~28, 2015.
+
+\bibitem{kleppmann2017ddia}
+M. Kleppmann, \textit{Designing Data-Intensive Applications}. O'Reilly, 2017.
+
+\bibitem{beyer2016sre}
+B. Beyer, C. Jones, J. Petoff, and N. R. Murphy, Eds.,
+\textit{Site Reliability Engineering}. O'Reilly, 2016.
+
+\bibitem{guo2021cadence}
+M. Guo et al., ``Cadence: Fault-tolerant, stateful code execution at scale,''
+\textit{Proc. VLDB Endow.}, vol.~14, no.~12, 2021.
+
+\bibitem{pineau2021reproducibility}
+J. Pineau et al., ``Improving reproducibility in machine learning research,''
+\textit{J. Mach. Learn. Res.}, vol.~22, no.~1, pp.~7459--7478, 2021.
+
+\bibitem{cncf2019otel}
+CNCF, ``OpenTelemetry specification,'' Cloud Native Computing Foundation, 2019.
+\url{https://opentelemetry.io}
+
+\bibitem{yao2023react}
+S. Yao et al., ``ReAct: Synergizing reasoning and acting in language models,''
+in \textit{ICLR}, 2023.
+
+\bibitem{hevner2004dsr}
+A. R. Hevner, S. T. March, J. Park, and S. Ram, ``Design science in information
+systems research,'' \textit{MIS Quart.}, vol.~28, no.~1, pp.~75--105, 2004.
+
+\end{thebibliography}
+
+\end{document}

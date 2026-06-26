@@ -1,0 +1,32 @@
+{
+  "date": "2026-01-15T14:13:02.799064",
+  "results": [
+    {
+      "fw": "Replix",
+      "task": "Weather",
+      "success": true,
+      "latency_ms": 6053.7848472595215,
+      "response": "Here is the current weather for Paris, France:\n\n**Current Conditions:**\n- **Temperature:** 15\u00b0C (59\u00b0"
+    },
+    {
+      "fw": "Replix",
+      "task": "Calculator",
+      "success": false,
+      "error": "Connection error."
+    },
+    {
+      "fw": "LangChain",
+      "task": "Weather",
+      "success": true,
+      "latency_ms": 9003.270149230957,
+      "response": "The current weather in Paris is **Sunny** with a temperature of **22\u00b0C**. It's a beautiful day there"
+    },
+    {
+      "fw": "LangChain",
+      "task": "Calculator",
+      "success": true,
+      "latency_ms": 26595.916986465454,
+      "response": "The result of 15 \u00d7 7 + 33 is **138**.\n\nHere's the calculation:\n- First, 15 \u00d7 7 = 105\n- Then, 105 + 3"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "timestamp": "20260116_014418",
+  "model": "mistral-large-latest",
+  "tasks": [
+    {
+      "task_name": "Research Task",
+      "replix": {
+        "framework": "Replix",
+        "task_name": "Research Task",
+        "success": true,
+        "output": "Mock response",
+        "tool_calls": 0,
+        "total_time_ms": 20.80645802197978,
+        "llm_calls": 1,
+        "tokens_used": 3,
+        "error": null,
+        "steps": []
+      },
+      "langchain": {
+        "framework": "LangChain",
+        "task_name": "Research Task",
+        "success": true,
+        "output": "[LangChain Mock] Processed: I need to research AI agents. First, search for re...",
+        "tool_calls": 0,
+        "total_time_ms": 817.158791993279,
+        "llm_calls": 0,
+        "tokens_used": 0,
+        "error": null,
+        "steps": []
+      },
+      "llamaindex": {
+        "framework": "LlamaIndex",
+        "task_name": "Research Task",
+        "success": true,
+        "output": "[LlamaIndex Mock] Processed: I need to research AI agents. First, search for re...",
+        "tool_calls": 0,
+        "total_time_ms": 580.474000016693,
+        "llm_calls": 0,
+        "tokens_used": 0,
+        "error": null,
+        "steps": []
+      }
+    },
+    {
+      "task_name": "Data Analysis Task",
+      "replix": {
+        "framework": "Replix",
+        "task_name": "Data Analysis Task",
+        "success": true,
+        "output": "Mock response",
+        "tool_calls": 0,
+        "total_time_ms": 15.939957986120135,
+        "llm_calls": 1,
+        "tokens_used": 3,
+        "error": null,
+        "steps": []
+      },
+      "langchain": {
+        "framework": "LangChain",
+        "task_name": "Data Analysis Task",
+        "success": true,
+        "output": "[LangChain Mock] Processed: Analyze this: Calculate the compound interest on $...",
+        "tool_calls": 0,
+        "total_time_ms": 3.597791015636176,
+        "llm_calls": 0,
+        "tokens_used": 0,
+        "error": null,
+        "steps": []
+      },
+      "llamaindex": {
+        "framework": "LlamaIndex",
+        "task_name": "Data Analysis Task",
+        "success": true,
+        "output": "[LlamaIndex Mock] Processed: Analyze this: Calculate the compound interest on $...",
+        "tool_calls": 0,
+        "total_time_ms": 0.8684999775141478,
+        "llm_calls": 0,
+        "tokens_used": 0,
+        "error": null,
+        "steps": []
+      }
+    },
+    {
+      "task_name": "Multi-Tool Task",
+      "replix": {
+        "framework": "Replix",
+        "task_name": "Multi-Tool Task",
+        "success": true,
+        "output": "Mock response",
+        "tool_calls": 0,
+        "total_time_ms": 14.434333017561585,
+        "llm_calls": 1,
+        "tokens_used": 3,
+        "error": null,
+        "steps": []
+      },
+      "langchain": {
+        "framework": "LangChain",
+        "task_name": "Multi-Tool Task",
+        "success": true,
+        "output": "[LangChain Mock] Processed: Help me plan a project: 1) Calculate how many days...",
+        "tool_calls": 0,
+        "total_time_ms": 2.5296660023741424,
+        "llm_calls": 0,
+        "tokens_used": 0,
+        "error": null,
+        "steps": []
+      },
+      "llamaindex": {
+        "framework": "LlamaIndex",
+        "task_name": "Multi-Tool Task",
+        "success": true,
+        "output": "[LlamaIndex Mock] Processed: Help me plan a project: 1) Calculate how many days...",
+        "tool_calls": 0,
+        "total_time_ms": 0.9009999921545386,
+        "llm_calls": 0,
+        "tokens_used": 0,
+        "error": null,
+        "steps": []
+      }
+    }
+  ]
+}

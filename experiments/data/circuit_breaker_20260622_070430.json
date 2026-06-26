@@ -1,0 +1,51 @@
+{
+  "experiment": "circuit_breaker_fsm",
+  "timestamp": "2026-06-22T07:04:30.081356Z",
+  "all_transitions_correct": true,
+  "false_positives": 0,
+  "half_open_enforcement": true,
+  "rapid_fire_correct": true,
+  "partial_recovery_correct": true,
+  "check_latency_avg_ms": 0.0004,
+  "check_latency_max_ms": 0.0049,
+  "thesis_claim": "0% false positives, all FSM transitions correct, O(1) latency",
+  "result": "PASS",
+  "transitions": [
+    {
+      "test_name": "closed_to_open_at_threshold",
+      "expected_from": "closed",
+      "expected_to": "open",
+      "actual_to": "open",
+      "correct": true,
+      "latency_ms": 0.00179200000000046,
+      "notes": "state after 2 failures: closed"
+    },
+    {
+      "test_name": "open_to_halfopen_after_timeout",
+      "expected_from": "open",
+      "expected_to": "half_open",
+      "actual_to": "half_open",
+      "correct": true,
+      "latency_ms": 0.029874999999998653,
+      "notes": "elapsed since last failure: 65.1ms"
+    },
+    {
+      "test_name": "halfopen_to_closed_after_successes",
+      "expected_from": "half_open",
+      "expected_to": "closed",
+      "actual_to": "closed",
+      "correct": true,
+      "latency_ms": 0.0005829999999984459,
+      "notes": "state after 1 success: half_open"
+    },
+    {
+      "test_name": "halfopen_to_open_on_failure",
+      "expected_from": "half_open",
+      "expected_to": "open",
+      "actual_to": "open",
+      "correct": true,
+      "latency_ms": 0.04820899999999351,
+      "notes": "failure in half_open should reopen circuit"
+    }
+  ]
+}
